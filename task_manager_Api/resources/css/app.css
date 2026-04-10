@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@layer base {
+    :root {
+        --page-background: linear-gradient(180deg, #f7f1e7 0%, #efe5d7 46%, #dae8e4 100%);
+        --panel-background: rgba(255, 252, 247, 0.78);
+        --panel-border: rgba(15, 23, 42, 0.08);
+        --ink-strong: #0f172a;
+    }
+
+    html {
+        color-scheme: light;
+    }
+
+    body {
+        min-height: 100vh;
+        background: var(--page-background);
+        color: var(--ink-strong);
+    }
+
+    ::selection {
+        background: rgba(13, 148, 136, 0.22);
+        color: var(--ink-strong);
+    }
+}
+
+@layer utilities {
+    .panel-surface {
+        background: var(--panel-background);
+        border: 1px solid var(--panel-border);
+        backdrop-filter: blur(24px);
+    }
+
+    .shadow-soft {
+        box-shadow: 0 24px 70px -45px rgba(15, 23, 42, 0.45);
+    }
+}
